@@ -1,8 +1,55 @@
 import { useState, type SVGProps } from 'react'
 
 const WHATNOT_URL = 'https://www.whatnot.com/user/elitetrainerspinclub'
+const SHOP_URL = `${WHATNOT_URL}/shop`
 const PHONE_LINK = '+15042148700'
 const CONTACT_URL = '/jessie-williams.vcf'
+
+const SHOP_ITEMS = [
+  {
+    title: 'One Piece OP-16 Sleeved Booster Pack',
+    price: '$11',
+    previousPrice: '$13',
+    quantity: '10 available',
+    kind: 'pack',
+    href: 'https://www.whatnot.com/listing/TGlzdGluZ05vZGU6MTk4MDQwMDI3OA==',
+  },
+  {
+    title: '2-Pack Knock Out Collection',
+    price: '$21',
+    quantity: '2 available',
+    kind: 'sealed',
+    href: 'https://www.whatnot.com/listing/TGlzdGluZ05vZGU6MTk1MjcyMDM0MQ==',
+  },
+  {
+    title: 'Perfect Order Build & Battle',
+    price: '$40',
+    quantity: 'Shop listing',
+    kind: 'sealed',
+    href: 'https://www.whatnot.com/listing/TGlzdGluZ05vZGU6MTk0NTE4NTMyNQ==',
+  },
+  {
+    title: 'Prismatic Evolutions Evee 167/131 SIR — Near Mint',
+    price: '$250',
+    quantity: 'Single card',
+    kind: 'single',
+    href: 'https://www.whatnot.com/listing/TGlzdGluZ05vZGU6MTkzMzg1NzI0Ng==',
+  },
+  {
+    title: 'Misty’s Lapras 194/182 Destined Rivals SIR — Near Mint',
+    price: '$45',
+    quantity: 'Single card',
+    kind: 'single',
+    href: 'https://www.whatnot.com/listing/TGlzdGluZ05vZGU6MTkzMzg1MDEyNQ==',
+  },
+  {
+    title: 'Dark Charizard 4/82 Holo Team Rocket — Damaged',
+    price: '$135',
+    quantity: 'Vintage single',
+    kind: 'single',
+    href: 'https://www.whatnot.com/listing/TGlzdGluZ05vZGU6MTkzMzg0MzQ3Nw==',
+  },
+] as const
 
 type IconName = 'arrow' | 'contact' | 'message' | 'phone' | 'share' | 'copy' | 'check' | 'spark'
 
@@ -182,6 +229,45 @@ function App() {
               <span className="action-arrow" aria-hidden="true">+</span>
             </button>
           </div>
+        </section>
+
+        <section className="shop-section" aria-labelledby="shop-heading">
+          <div className="section-heading shop-heading-row">
+            <div>
+              <p className="kicker">In Jessie’s shop</p>
+              <h2 id="shop-heading">Collector picks</h2>
+            </div>
+            <span className="section-number" aria-hidden="true">02</span>
+          </div>
+
+          <p className="shop-intro">Featured sealed products and singles from Elite Trainer Spin Club’s current Whatnot shop.</p>
+
+          <div className="shop-grid">
+            {SHOP_ITEMS.map((item, index) => (
+              <a className="shop-item" href={item.href} target="_blank" rel="noreferrer" key={item.href} aria-label={`${item.title}, ${item.price} — view on Whatnot`}>
+                <div className={`shop-art shop-art-${item.kind}`} aria-hidden="true">
+                  <span className="shop-art-number">{String(index + 1).padStart(2, '0')}</span>
+                  <div className="shop-product-shape"><span>ETSC</span></div>
+                  <small>{item.kind}</small>
+                </div>
+                <div className="shop-item-copy">
+                  <span className="shop-source">Whatnot shop</span>
+                  <h3>{item.title}</h3>
+                  <div className="shop-meta">
+                    <span className="shop-price">{item.price}</span>
+                    {'previousPrice' in item && <del>{item.previousPrice}</del>}
+                    <span>{item.quantity}</span>
+                  </div>
+                  <span className="shop-link">View item <span aria-hidden="true">↗</span></span>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <p className="shop-note">Availability, final pricing, and checkout are handled on Whatnot.</p>
+          <a className="button button-secondary shop-all-button" href={SHOP_URL} target="_blank" rel="noreferrer">
+            View Full Shop <Icon name="arrow" />
+          </a>
         </section>
 
         <section className="profile-panel" aria-labelledby="profile-heading">

@@ -18,6 +18,15 @@ describe('Elite Trainer Spin Club landing page', () => {
     expect(screen.getByRole('link', { name: /text jessie/i })).toHaveAttribute('href', 'sms:+15042148700')
     expect(screen.getByRole('link', { name: /call jessie/i })).toHaveAttribute('href', 'tel:+15042148700')
     expect(screen.getAllByRole('link', { name: /save my contact/i })[0]).toHaveAttribute('href', '/jessie-williams.vcf')
+    expect(screen.getByRole('heading', { name: 'Collector picks' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /One Piece OP-16 Sleeved Booster Pack/i })).toHaveAttribute(
+      'href',
+      'https://www.whatnot.com/listing/TGlzdGluZ05vZGU6MTk4MDQwMDI3OA==',
+    )
+    expect(screen.getByRole('link', { name: /View Full Shop/i })).toHaveAttribute(
+      'href',
+      'https://www.whatnot.com/user/elitetrainerspinclub/shop',
+    )
   })
 
   it('copies the current page URL and confirms it accessibly', async () => {
