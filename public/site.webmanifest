@@ -1,0 +1,9 @@
+{
+  "name": "Elite Trainer Spin Club",
+  "short_name": "ET Spin Club",
+  "description": "Jessie Williams and Elite Trainer Spin Club",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1D3A",
+  "theme_color": "#0B1D3A"
+}
