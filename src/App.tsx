@@ -97,18 +97,38 @@ function App() {
         <section className="hero" aria-labelledby="page-title">
           <div className="eyebrow"><span className="live-dot" /> Jessie’s collector hub</div>
 
-          <div className="avatar-wrap" aria-label="Jessie Williams initials avatar">
-            <div className="orbit orbit-one" aria-hidden="true" />
-            <div className="orbit orbit-two" aria-hidden="true" />
-            <div className="avatar"><span>JW</span></div>
-            <span className="avatar-spark avatar-spark-one" aria-hidden="true">✦</span>
-            <span className="avatar-spark avatar-spark-two" aria-hidden="true">✦</span>
+          <div className="tcg-stage">
+            <div className="tcg-card tcg-card-left" aria-hidden="true">
+              <span className="tcg-rarity">★</span>
+              <div className="tcg-card-art"><span>ETSC</span></div>
+              <small>LIVE · 504</small>
+            </div>
+
+            <div className="avatar-wrap" aria-label="Jessie Williams initials avatar">
+              <div className="orbit orbit-one" aria-hidden="true" />
+              <div className="orbit orbit-two" aria-hidden="true" />
+              <div className="avatar"><span>JW</span></div>
+              <span className="avatar-spark avatar-spark-one" aria-hidden="true">✦</span>
+              <span className="avatar-spark avatar-spark-two" aria-hidden="true">✦</span>
+            </div>
+
+            <div className="tcg-card tcg-card-right" aria-hidden="true">
+              <span className="tcg-rarity">1/1</span>
+              <div className="tcg-card-art tcg-card-art-alt"><span>JW</span></div>
+              <small>HOLO · DROP</small>
+            </div>
           </div>
 
           <h1 id="page-title" aria-label="Elite Trainer Spin Club"><span>Elite Trainer</span><span>Spin Club</span></h1>
           <p className="owner">Jessie Williams</p>
           <a className="handle" href={WHATNOT_URL} target="_blank" rel="noreferrer">@elitetrainerspinclub</a>
           <p className="intro">Live card auctions, singles, claims, sealed products, and collector drops.</p>
+
+          <div className="collector-badges" aria-label="Elite Trainer Spin Club show highlights">
+            <span><i aria-hidden="true">◆</i> Live breaks</span>
+            <span><i aria-hidden="true">✦</i> Foil pulls</span>
+            <span><i aria-hidden="true">▱</i> Sealed drops</span>
+          </div>
 
           <div className="hero-actions">
             <a className="button button-primary" href={WHATNOT_URL} target="_blank" rel="noreferrer">
@@ -166,6 +186,7 @@ function App() {
 
         <section className="profile-panel" aria-labelledby="profile-heading">
           <div className="profile-glow" aria-hidden="true" />
+          <div className="foil-stamp" aria-hidden="true"><span>1/1</span><small>Collector Series</small></div>
           <div className="profile-topline">
             <span className="profile-label"><span className="live-dot" /> Whatnot profile</span>
             <span className="profile-number">ETSC · 504</span>

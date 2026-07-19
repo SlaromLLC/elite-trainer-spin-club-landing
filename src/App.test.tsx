@@ -8,6 +8,9 @@ describe('Elite Trainer Spin Club landing page', () => {
 
     expect(screen.getByRole('heading', { name: /elite trainer spin club/i })).toBeInTheDocument()
     expect(screen.getAllByText('Jessie Williams').length).toBeGreaterThan(0)
+    expect(screen.getByText('Live breaks')).toBeInTheDocument()
+    expect(screen.getByText('Foil pulls')).toBeInTheDocument()
+    expect(screen.getByText('Sealed drops')).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /follow on whatnot/i })[0]).toHaveAttribute(
       'href',
       'https://www.whatnot.com/user/elitetrainerspinclub',
